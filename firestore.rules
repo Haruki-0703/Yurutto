@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Helper function to check if user is the owner
+    function isOwner(uid) {
+      return request.auth.uid == uid;
+    }
+
+    // Users collection rules
+    match /users/{uid} {
+      // Allow read for all authenticated users (for friend search)
+      allow read: if isAuthenticated();
+      
+      // Allow create for the user themselves
+      allow create: if isOwner(uid);
+      
+      // Allow update only for the user themselves
+      allow update: if isOwner(uid);
+      
+      // Allow delete only for the user themselves
+      allow delete: if isOwner(uid);
+
+      // Friends subcollection rules
+      match /friends/{friendDoc} {
+        // Allow read for the user themselves
+        allow read: if isOwner(uid);
+        
+        // Allow create for the user themselves
+        allow create: if isOwner(uid);
+        
+        // Allow delete for the user themselves
+        allow delete: if isOwner(uid);
+      }
+    }
+  }
+}
