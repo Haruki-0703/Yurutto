@@ -1,3 +1,36 @@
+# Cloud Functions - Yurutto バッテリー通知機能
+
+このドキュメントは、Yurutto用のCloud Functions実装ガイドです。
+
+## セットアップ手順
+
+### 1. Cloud Functions プロジェクトの初期化
+
+```bash
+# Firebase CLIをインストール（未インストールの場合）
+npm install -g firebase-tools
+
+# Firebaseプロジェクトにログイン
+firebase login
+
+# Cloud Functionsプロジェクトを初期化
+mkdir yurutto-functions
+cd yurutto-functions
+firebase init functions
+```
+
+### 2. 必要なパッケージをインストール
+
+```bash
+cd functions
+npm install firebase-admin firebase-functions
+```
+
+### 3. Cloud Functions コード
+
+以下のコードを `functions/src/index.ts` に配置してください：
+
+```typescript
 /**
  * Cloud Functions for Yurutto
  * 
@@ -40,7 +73,11 @@ export const onUserBatteryUpdate = functions.firestore
 
     try {
       // Get all friends of this user
-      const friendsSnapshot = await db.collection("users").doc(uid).collection("friends").get();
+      const friendsSnapshot = await db
+        .collection("users")
+        .doc(uid)
+        .collection("friends")
+        .get();
 
       if (friendsSnapshot.empty) {
         console.log(`[Battery] User ${uid} has no friends`);
@@ -145,3 +182,47 @@ export const onFriendAdded = functions.firestore
       // Don't throw - this is not critical
     }
   });
+```
+
+### 4. デプロイ
+
+```bash
+# Cloud Functions をデプロイ
+firebase deploy --only functions
+```
+
+## 注意事項
+
+- FCM トークンは、アプリ側で `users/{uid}` ドキュメントの `fcmToken` フィールドに保存する必要があります
+- バッテリー通知は、バッテリーレベルが 10% 未満の場合に送信されます
+- フレンド追加通知は、フレンドが `fcmToken` を持っている場合のみ送信されます
+
+## Firestore スキーマ更新
+
+Cloud Functions が正常に動作するには、以下のフィールドを `users` ドキュメントに追加してください：
+
+```json
+{
+  "uid": "user-id",
+  "displayName": "User Name",
+  "status": "free",
+  "batteryLevel": 85,
+  "isCharging": false,
+  "fcmToken": "FCM_TOKEN_HERE",
+  "lastUpdated": 1234567890
+}
+```
+
+## トラブルシューティング
+
+### 通知が送信されない場合
+
+1. FCM トークンが正しく保存されているか確認
+2. Firestore セキュリティルールで Cloud Functions の読み書きが許可されているか確認
+3. Firebase プロジェクトで Cloud Messaging が有効になっているか確認
+
+### エラーログを確認
+
+```bash
+firebase functions:log
+```

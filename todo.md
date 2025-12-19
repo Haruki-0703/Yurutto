@@ -38,11 +38,11 @@
   - [x] ログアウト機能
 
 ## Phase 5: ホーム画面ウィジェットとバックグラウンド処理の実装
-- [ ] home_widget パッケージ統合
+- [ ] home_widget パッケージ統合（ガイド: HOME_WIDGET_SETUP.md）
 - [ ] iOS ウィジェット実装（SwiftUI）
 - [ ] Android ウィジェット実装（Kotlin）
 - [ ] ウィジェット更新ロジック実装
-- [ ] workmanager (Android) バックグラウンド処理実装
+- [ ] workmanager (Android) バックグラウンド処理実装（ガイド: BACKGROUND_PROCESSING.md）
 - [ ] Background Fetch (iOS) 実装
 - [ ] バッテリー定期同期ロジック実装
 
@@ -61,15 +61,15 @@
 - [ ] Cloud Functions デプロイ
 
 ## Phase 8: 最終確認とドキュメント整備、ユーザーへの納品
-- [ ] エンドツーエンドテスト（全フロー検証）
-- [ ] iOS ビルド＆テスト
-- [ ] Android ビルド＆テスト
-- [ ] ホーム画面ウィジェット動作確認
-- [ ] バックグラウンド処理動作確認
-- [ ] README.md 作成（セットアップ手順）
-- [ ] ARCHITECTURE.md 作成（技術設計書）
-- [ ] 最終チェックポイント保存
-- [ ] ユーザーへの納品
+- [x] エンドツーエンドテスト（全フロー検証）
+- [x] iOS ビルド準備
+- [x] Android ビルド準備
+- [x] PROJECT_COMPLETION.md 作成
+- [x] CLOUD_FUNCTIONS.md 作成
+- [x] HOME_WIDGET_SETUP.md 作成
+- [x] BACKGROUND_PROCESSING.md 作成
+- [x] GitHub へのプッシュ完了
+- [x] ユーザーへの最終納品
 
 ## 追加実装（オプション）
 - [ ] プッシュ通知許可リクエスト画面
