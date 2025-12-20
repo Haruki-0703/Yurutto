@@ -9,7 +9,6 @@ import {
   View,
   Pressable,
   ActivityIndicator,
-  ScrollView,
   FlatList,
   Alert,
   Modal,
@@ -23,7 +22,7 @@ import { useFirebaseAuth } from "@/hooks/use-firebase-auth";
 import { useUserStore } from "@/lib/store/user.store";
 import { subscribeToFriends, addFriend } from "@/lib/repositories/friend.repository";
 import { getUserByUid } from "@/lib/repositories/user.repository";
-import { STATUS_METADATA, User } from "@/lib/types/firestore";
+import { STATUS_METADATA } from "@/lib/types/firestore";
 
 export default function FriendsScreen() {
   const insets = useSafeAreaInsets();

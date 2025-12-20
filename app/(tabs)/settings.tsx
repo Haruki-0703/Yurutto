@@ -44,7 +44,7 @@ export default function SettingsScreen() {
       await Clipboard.setString(appUser.uid);
       setShowCopyToast(true);
       setTimeout(() => setShowCopyToast(false), 2000);
-    } catch (error) {
+    } catch {
       Alert.alert("エラー", "UIDのコピーに失敗しました");
     }
   };

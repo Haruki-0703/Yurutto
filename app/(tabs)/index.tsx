@@ -25,8 +25,7 @@ import {
   StatusType,
   getAllStatuses,
 } from "@/lib/types/firestore";
-import { updateUserStatus } from "@/lib/repositories/user.repository";
-import { subscribeToUser } from "@/lib/repositories/user.repository";
+import { updateUserStatus, subscribeToUser } from "@/lib/repositories/user.repository";
 
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();

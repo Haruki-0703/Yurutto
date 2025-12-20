@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "yurutto-2d488"
+  },
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs18"
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

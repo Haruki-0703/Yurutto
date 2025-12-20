@@ -5,7 +5,7 @@
  * Sends FCM notifications to friends if battery is below 10%
  */
 
-import * as functions from "firebase-functions";
+import { firestore } from "firebase-functions/v2";
 import * as admin from "firebase-admin";
 
 // Initialize Firebase Admin
@@ -18,12 +18,12 @@ const messaging = admin.messaging();
  * Triggered when user battery level is updated
  * Sends notification to all friends if battery < 10%
  */
-export const onUserBatteryUpdate = functions.firestore
-  .document("users/{uid}")
-  .onWrite(async (change: any, context: any) => {
-    const uid = context.params.uid;
-    const newData = change.after.data();
-    const previousData = change.before.data();
+export const onUserBatteryUpdate = firestore.onDocumentWritten(
+  "users/{uid}",
+  async (event) => {
+    const uid = event.params?.uid;
+    const newData = event.data?.after?.data();
+    const previousData = event.data?.before?.data();
 
     // Check if battery level changed
     if (!newData || newData.batteryLevel === previousData?.batteryLevel) {
@@ -78,10 +78,13 @@ export const onUserBatteryUpdate = functions.firestore
         },
       };
 
-      const response = await messaging.sendMulticast({
-        ...message,
-        tokens: friendTokens,
-      });
+      // Corrected method: sendEach
+      const response = await messaging.sendEach(
+        friendTokens.map(token => ({
+          ...message,
+          token,
+        }))
+      );
 
       console.log(
         `[Battery] Sent low battery notification to ${response.successCount} friends of ${uid}`
@@ -94,18 +97,19 @@ export const onUserBatteryUpdate = functions.firestore
       console.error(`[Battery] Error sending notification for user ${uid}:`, error);
       throw error;
     }
-  });
+  }
+);
 
 /**
  * Triggered when a friend relationship is created
  * Could be used for friend request notifications
  */
-export const onFriendAdded = functions.firestore
-  .document("users/{uid}/friends/{friendDoc}")
-  .onCreate(async (snap: any, context: any) => {
-    const uid = context.params.uid;
-    const friendData = snap.data();
-    const friendUid = friendData.friendUid;
+export const onFriendAdded = firestore.onDocumentCreated(
+  "users/{uid}/friends/{friendDoc}",
+  async (event) => {
+    const uid = event.params?.uid;
+    const friendData = event.data?.data();
+    const friendUid = friendData?.friendUid;
 
     try {
       // Get the user who added the friend
@@ -144,4 +148,5 @@ export const onFriendAdded = functions.firestore
       console.error(`[Friend] Error sending notification:`, error);
       // Don't throw - this is not critical
     }
-  });
+  }
+);

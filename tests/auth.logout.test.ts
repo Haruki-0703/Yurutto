@@ -29,8 +29,11 @@ function createAuthContext(): { ctx: TrpcContext; clearedCookies: CookieCall[] }
     user,
     req: {
       protocol: "https",
-      headers: {},
-    } as TrpcContext["req"],
+      hostname: "localhost",
+      headers: {
+        host: "localhost",
+      },
+    } as any,
     res: {
       clearCookie: (name: string, options: Record<string, unknown>) => {
         clearedCookies.push({ name, options });
