@@ -20,9 +20,9 @@ import { ThemedText } from "@/components/themed-text";
 import { ThemedView } from "@/components/themed-view";
 import { useFirebaseAuth } from "@/hooks/use-firebase-auth";
 import { useUserStore } from "@/lib/store/user.store";
-import { subscribeToFriends, addFriend } from "@/lib/repositories/friend.repository";
+import { subscribeToFriends, addFriend, deleteFriend } from "@/lib/repositories/friend.repository";
 import { getUserByUid } from "@/lib/repositories/user.repository";
-import { STATUS_METADATA } from "@/lib/types/firestore";
+import { STATUS_METADATA, User } from "@/lib/types/firestore";
 
 export default function FriendsScreen() {
   const insets = useSafeAreaInsets();
@@ -74,6 +74,34 @@ export default function FriendsScreen() {
     } finally {
       setIsAddingFriend(false);
     }
+  };
+
+  const handleDeleteFriend = async (friend: User) => {
+    if (!appUser?.uid) return;
+
+    Alert.alert(
+      `${friend.displayName} を削除`,
+      "本当にこのフレンドを削除しますか？この操作は元に戻せません。",
+      [
+        {
+          text: "キャンセル",
+          style: "cancel",
+        },
+        {
+          text: "削除",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              await deleteFriend(appUser.uid, friend.uid);
+              Alert.alert("成功", `${friend.displayName}をフレンドから削除しました`);
+            } catch (error) {
+              console.error("[FriendsScreen] Failed to delete friend:", error);
+              Alert.alert("エラー", "フレンドの削除に失敗しました");
+            }
+          },
+        },
+      ]
+    );
   };
 
   if (authLoading) {
@@ -180,6 +208,16 @@ export default function FriendsScreen() {
                   <ThemedText type="default" style={styles.lastUpdated}>
                     更新: {new Date(friend.lastUpdated).toLocaleTimeString("ja-JP")}
                   </ThemedText>
+
+                  <Pressable
+                    onPress={() => handleDeleteFriend(friend)}
+                    style={({ pressed }) => [
+                      styles.deleteButton,
+                      { opacity: pressed ? 0.7 : 1 },
+                    ]}
+                  >
+                    <ThemedText style={styles.deleteButtonText}>削除</ThemedText>
+                  </Pressable>
                 </View>
               </View>
             );
@@ -351,6 +389,18 @@ const styles = StyleSheet.create({
   lastUpdated: {
     fontSize: 12,
     opacity: 0.6,
+  },
+  deleteButton: {
+    marginTop: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    backgroundColor: "#FF6B6B",
+    borderRadius: 8,
+    alignItems: "center",
+  },
+  deleteButtonText: {
+    color: "#fff",
+    fontWeight: "600",
   },
   modalOverlay: {
     flex: 1,
