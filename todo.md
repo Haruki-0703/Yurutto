@@ -78,3 +78,24 @@
 - [ ] ステータス履歴表示
 - [ ] ダークモード完全対応
 - [ ] 多言語対応（英語など）
+
+
+## 修正作業: プロジェクトクリーンアップ（最優先）
+- [ ] 不要なパッケージを削除（drizzle, mysql2, tRPC, express等）
+- [ ] package.json を更新して pnpm install
+- [ ] server/ ディレクトリを削除
+- [ ] drizzle/ ディレクトリを削除
+- [ ] lib/trpc.ts を削除
+- [ ] app.config.ts に Firebase ネイティブ設定を追加
+- [ ] プロジェクト動作確認
+
+## 修正作業: プロジェクトクリーンアップ（最優先）- 完了
+- [x] 不要なパッケージを削除（drizzle, mysql2, tRPC, express等）
+- [x] package.json を更新して pnpm install
+- [x] server/ ディレクトリを削除
+- [x] drizzle/ ディレクトリを削除
+- [x] lib/trpc.ts を削除
+- [x] tests/ ディレクトリを削除
+- [x] app.config.ts に Firebase ネイティブ設定を追加
+- [x] 不要なインポートを削除（hooks/use-auth.ts, app/oauth/callback.tsx, app/_layout.tsx）
+- [x] プロジェクト構造を Firebase 専用にクリーンアップ
