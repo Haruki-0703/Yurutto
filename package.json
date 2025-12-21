@@ -7,17 +7,13 @@
   "description": "ゆるいステータス共有アプリ『Yurutto』- Firebase + Expo + React Native",
   "scripts": {
     "dev": "cross-env EXPO_USE_METRO_WORKSPACE_ROOT=1 npx expo start --web --port ${EXPO_PORT:-8081}",
-    "dev:metro": "cross-env EXPO_USE_METRO_WORKSPACE_ROOT=1 npx expo start --web --port ${EXPO_PORT:-8081}",
-    "build": "expo build:web",
     "check": "tsc --noEmit",
     "lint": "expo lint",
     "format": "prettier --write .",
     "test": "vitest run",
-    "prebuild": "expo prebuild --clean",
-    "android": "expo run:android",
-    "ios": "expo run:ios",
-    "qr": "node scripts/generate_qr.mjs",
-    "postinstall": "expo prebuild --clean || true"
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "qr": "node scripts/generate_qr.mjs"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
@@ -28,6 +24,7 @@
     "@react-navigation/bottom-tabs": "^7.4.0",
     "@react-navigation/elements": "^2.6.3",
     "@react-navigation/native": "^7.1.8",
+    "@tanstack/react-query": "^5.60.0",
     "axios": "^1.12.0",
     "dotenv": "^16.4.7",
     "expo": "~54.0.29",
@@ -71,16 +68,9 @@
     "eslint-config-expo": "~10.0.0",
     "prettier": "^3.6.2",
     "qrcode": "^1.5.4",
-    "tsx": "^4.19.1",
     "typescript": "~5.9.2",
     "vitest": "^2.1.4"
   },
   "packageManager": "pnpm@9.12.0",
-  "keywords": [
-    "firebase",
-    "expo",
-    "react-native",
-    "status-sharing",
-    "social"
-  ]
+  "keywords": ["firebase", "expo", "react-native", "status-sharing", "social"]
 }
