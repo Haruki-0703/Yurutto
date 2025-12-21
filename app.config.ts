@@ -1,8 +1,8 @@
 // Firebase configuration
-// Before building, ensure you have:
-// - iOS: GoogleService-Info.plist in project root
-// - Android: google-services.json in project root
-// Download from Firebase Console: Project Settings > Your apps
+// Before building for iOS/Android, download and place these files in project root:
+// - iOS: GoogleService-Info.plist (from Firebase Console > Project Settings > Your apps > iOS)
+// - Android: google-services.json (from Firebase Console > Project Settings > Your apps > Android)
+// Then uncomment the googleServicesFile lines in app.config.ts below.
 
 // Load environment variables with proper priority (system > .env)
 import "./scripts/load-env.js";
@@ -40,7 +40,7 @@ const config: ExpoConfig = {
   ios: {
     supportsTablet: true,
     bundleIdentifier: env.iosBundleId,
-    googleServicesFile: "./GoogleService-Info.plist",
+    // googleServicesFile: "./GoogleService-Info.plist", // Download from Firebase Console and place in project root
     infoPlist: {
       UIBackgroundModes: ["audio"],
     },
@@ -55,7 +55,7 @@ const config: ExpoConfig = {
     edgeToEdgeEnabled: true,
     predictiveBackGestureEnabled: false,
     package: env.androidPackage,
-    googleServicesFile: "./google-services.json",
+    // googleServicesFile: "./google-services.json", // Download from Firebase Console and place in project root
     permissions: ["POST_NOTIFICATIONS"],
     intentFilters: [
       {

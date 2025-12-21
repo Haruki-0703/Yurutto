@@ -1,19 +1,23 @@
 {
-  "name": "app-template",
+  "name": "yurutto",
   "version": "1.0.0",
   "type": "module",
   "private": true,
   "main": "expo-router/entry",
+  "description": "ゆるいステータス共有アプリ『Yurutto』- Firebase + Expo + React Native",
   "scripts": {
     "dev": "cross-env EXPO_USE_METRO_WORKSPACE_ROOT=1 npx expo start --web --port ${EXPO_PORT:-8081}",
     "dev:metro": "cross-env EXPO_USE_METRO_WORKSPACE_ROOT=1 npx expo start --web --port ${EXPO_PORT:-8081}",
+    "build": "expo build:web",
     "check": "tsc --noEmit",
     "lint": "expo lint",
     "format": "prettier --write .",
     "test": "vitest run",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "qr": "node scripts/generate_qr.mjs"
+    "prebuild": "expo prebuild --clean",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "qr": "node scripts/generate_qr.mjs",
+    "postinstall": "expo prebuild --clean || true"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
@@ -71,5 +75,12 @@
     "typescript": "~5.9.2",
     "vitest": "^2.1.4"
   },
-  "packageManager": "pnpm@9.12.0"
+  "packageManager": "pnpm@9.12.0",
+  "keywords": [
+    "firebase",
+    "expo",
+    "react-native",
+    "status-sharing",
+    "social"
+  ]
 }
